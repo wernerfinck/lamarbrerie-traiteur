@@ -1,6 +1,6 @@
-import { Simplify, FooterDocumentData } from '@/prismicio-types';
-import { PrismicNextImage, PrismicNextLink } from '@prismicio/next';
-import { PrismicRichText } from '@prismicio/react';
+import { Simplify, FooterDocumentData } from "@/prismicio-types";
+import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
+import { PrismicRichText } from "@prismicio/react";
 
 export default function Footer({
   footerData,
@@ -15,13 +15,8 @@ export default function Footer({
           <div className="grid grid-cols-2 gap-8 xl:col-span-2">
             <div className="md:grid md:grid-cols-2 md:gap-8">
               <div>
-                <h3 className="font-semibold text-white uppercase">
-                  Traiteur
-                </h3>
-                <ul
-                  role="list"
-                  className="mt-6 space-y-4 list-none"
-                >
+                <h3 className="font-semibold text-white uppercase">Traiteur</h3>
+                <ul role="list" className="mt-6 space-y-4 list-none">
                   {footerData.traiteur_link.map((link) => (
                     <li key={link.key}>
                       <PrismicNextLink
@@ -36,10 +31,7 @@ export default function Footer({
                 <h3 className="font-semibold text-white uppercase">
                   Le groupe
                 </h3>
-                <ul
-                  role="list"
-                  className="mt-6 space-y-4 list-none"
-                >
+                <ul role="list" className="mt-6 space-y-4 list-none">
                   {footerData.marbrerie_link.map((link) => (
                     <li key={link.key}>
                       <PrismicNextLink
@@ -55,17 +47,14 @@ export default function Footer({
               <h3 className="font-semibold uppercase text-white">
                 Nous suivre
               </h3>
-              <ul
-                role="list"
-                className="mt-6 space-y-4 list-none"
-              >
+              <ul role="list" className="mt-6 space-y-4 list-none">
                 {footerData.social_media.map((item, i) => (
-                  <li key={i} className='flex space-x-2'>
-                    <PrismicNextImage
-                      className="h-6 w-6"
-                      field={item.icon}
+                  <li key={i} className="flex space-x-2">
+                    <PrismicNextImage className="h-6 w-6" field={item.icon} />
+                    <PrismicNextLink
+                      className="text-white hover:text-orange"
+                      field={item.link}
                     />
-                    <PrismicNextLink className='text-white hover:text-orange' field={item.link} />
                   </li>
                 ))}
               </ul>
@@ -96,12 +85,18 @@ export default function Footer({
               Subscribe to our newsletter
             </h3> */}
             <div className="mb-4 text-white">
-              <PrismicRichText field={footerData.text} />
+              <PrismicRichText
+                field={footerData.text}
+                components={{
+                  hyperlink: ({ children, node }) => (
+                    <PrismicNextLink field={node.data} className="underline">
+                      {children}
+                    </PrismicNextLink>
+                  ),
+                }}
+              />
             </div>
-            <PrismicNextLink
-              className="orange-btn"
-              field={footerData.button}
-            />
+            <PrismicNextLink className="orange-btn" field={footerData.button} />
           </div>
         </div>
         <div className="mt-16 border-t border-white/10 pt-8 sm:mt-20 md:flex md:items-center md:justify-between lg:mt-24">

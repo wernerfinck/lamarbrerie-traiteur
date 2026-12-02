@@ -1,7 +1,7 @@
-import { FC } from 'react';
-import { Content } from '@prismicio/client';
-import { PrismicRichText, SliceComponentProps } from '@prismicio/react';
-import { PrismicNextImage, PrismicNextLink } from '@prismicio/next';
+import { FC } from "react";
+import { Content } from "@prismicio/client";
+import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
+import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
 
 /**
  * Props for `HeroImageGrid`.
@@ -35,7 +35,7 @@ const HeroImageGrid: FC<HeroImageGridProps> = ({ slice }) => {
                   </h1>
                 ),
                 label: ({ node, children }) => {
-                  if (node.data.label === 'color') {
+                  if (node.data.label === "color") {
                     return <span className="text-orange">{children}</span>;
                   }
                 },
@@ -110,7 +110,10 @@ const HeroImageGrid: FC<HeroImageGridProps> = ({ slice }) => {
                   </div>
                 </div>
               </div>
-              <PrismicNextLink className='orange-btn' field={slice.primary.cta} />   
+              <PrismicNextLink
+                className="orange-btn"
+                field={slice.primary.cta}
+              />
             </div>
           </div>
         </div>

@@ -1,10 +1,10 @@
-'use client';
-import { Simplify, NavbarDocumentData } from '@/prismicio-types';
-import { Dialog, DialogPanel } from '@headlessui/react';
-import { PrismicNextImage, PrismicNextLink } from '@prismicio/next';
-import { Menu, X } from 'lucide-react';
-import Link from 'next/link';
-import React, { useState } from 'react';
+"use client";
+import { Simplify, NavbarDocumentData } from "@/prismicio-types";
+import { Dialog, DialogPanel } from "@headlessui/react";
+import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
+import { Menu, X } from "lucide-react";
+import Link from "next/link";
+import React, { useState } from "react";
 
 export const Navbar = ({
   navData,
@@ -12,7 +12,7 @@ export const Navbar = ({
   navData: Simplify<NavbarDocumentData>;
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  console.log('navdata', navData);
+  console.log("navdata", navData);
   return (
     <header className="bg-vert">
       <nav
@@ -20,10 +20,7 @@ export const Navbar = ({
         className="mx-auto flex container items-center justify-between py-6 px-4"
       >
         <div className="flex items-center gap-x-12">
-          <Link
-            href="/"
-            className="-m-1.5 p-1.5"
-          >
+          <Link href="/" className="-m-1.5 p-1.5">
             <span className="sr-only">La Marbrerie - traiteur</span>
             <PrismicNextImage
               className="h-8 w-auto"
@@ -48,17 +45,11 @@ export const Navbar = ({
             className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700 cursor-pointer"
           >
             <span className="sr-only">Open main menu</span>
-            <Menu
-              aria-hidden="true"
-              className="size-6"
-            />
+            <Menu aria-hidden="true" className="size-6" />
           </button>
         </div>
         <div className="hidden lg:flex">
-          <PrismicNextLink
-            field={navData.button}
-            className="orange-btn"
-          />
+          <PrismicNextLink field={navData.button} className="orange-btn" />
         </div>
       </nav>
       <Dialog
@@ -69,10 +60,7 @@ export const Navbar = ({
         <div className="fixed inset-0 z-50" />
         <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-vert p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
           <div className="flex items-center justify-between">
-            <Link
-              href="/"
-              className="-m-1.5 p-1.5"
-            >
+            <Link href="/" className="-m-1.5 p-1.5">
               <span className="sr-only">La Marbrerie - traiteur</span>
               <PrismicNextImage
                 className="h-8 w-auto"
@@ -86,10 +74,7 @@ export const Navbar = ({
               className="-m-2.5 rounded-md p-2.5 text-gray-700 cursor-pointer"
             >
               <span className="sr-only">Close menu</span>
-              <X
-                aria-hidden="true"
-                className="size-6"
-              />
+              <X aria-hidden="true" className="size-6" />
             </button>
           </div>
           <div className="mt-6 flow-root">

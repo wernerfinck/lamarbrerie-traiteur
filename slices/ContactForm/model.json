@@ -10,62 +10,8 @@
       "version": "initial",
       "imageUrl": "",
       "docURL": "...",
-      "primary": {
-        "first_name_label": {
-          "type": "Text",
-          "config": {
-            "label": "First Name Label"
-          }
-        },
-        "last_name_label": {
-          "type": "Text",
-          "config": {
-            "label": "Last Name Label"
-          }
-        },
-        "email_label": {
-          "type": "Text",
-          "config": {
-            "label": "Email Label"
-          }
-        },
-        "company_label": {
-          "type": "Text",
-          "config": {
-            "label": "Company Label"
-          }
-        },
-        "phone_label": {
-          "type": "Text",
-          "config": {
-            "label": "Phone Label"
-          }
-        },
-        "people_count_label": {
-          "type": "Text",
-          "config": {
-            "label": "People Count Label"
-          }
-        },
-        "details_label": {
-          "type": "Text",
-          "config": {
-            "label": "Additional Details Label"
-          }
-        },
-        "details_max_characters_text": {
-          "type": "Text",
-          "config": {
-            "label": "Max Characters Helper Text"
-          }
-        },
-        "submit_button_text": {
-          "type": "Text",
-          "config": {
-            "label": "Button Text"
-          }
-        }
-      }
+      "primary": {},
+      "items": {}
     }
   ]
 }

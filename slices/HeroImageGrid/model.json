@@ -14,9 +14,7 @@
         "title": {
           "type": "StructuredText",
           "config": {
-            "labels": [
-              "color"
-            ],
+            "labels": ["color"],
             "single": "heading1,strong,em",
             "label": "Title"
           }
@@ -57,11 +55,7 @@
           "config": {
             "label": "background color",
             "placeholder": "",
-            "options": [
-              "vert",
-              "jaune",
-              "bleu"
-            ]
+            "options": ["vert", "jaune", "bleu"]
           }
         }
       },

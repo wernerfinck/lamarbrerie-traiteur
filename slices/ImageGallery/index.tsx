@@ -1,14 +1,14 @@
-import { FC } from 'react';
-import { Content } from '@prismicio/client';
-import { PrismicRichText, SliceComponentProps } from '@prismicio/react';
+import { FC } from "react";
+import { Content } from "@prismicio/client";
+import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from '@/components/ui/carousel';
-import { PrismicNextImage } from '@prismicio/next';
+} from "@/components/ui/carousel";
+import { PrismicNextImage } from "@prismicio/next";
 
 /**
  * Props for `ImageGallery`.
@@ -26,17 +26,17 @@ const ImageGallery: FC<ImageGalleryProps> = ({ slice }) => {
       className={
         slice.primary.background_color
           ? `bg-${slice.primary.background_color}`
-          : 'bg-bleu'
+          : "bg-bleu"
       }
     >
       <div className="container mx-auto py-24 md:py-32 px-4">
         <div className="heading space-y-4">
           <PrismicRichText field={slice.primary.title} />
         </div>
-        <div className='sm:mx-48'>
+        <div className="sm:mx-48">
           <Carousel
             opts={{
-              align: 'start',
+              align: "start",
               loop: true,
             }}
             className="w-full mx-auto"

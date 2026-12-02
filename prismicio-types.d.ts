@@ -18,36 +18,34 @@ type PickContentRelationshipFieldData<
     | prismic.SliceZone
   >,
   TLang extends string,
-> =
-  // Content relationship fields
-  {
-    [TSubRelationship in Extract<
-      TRelationship["fields"][number],
-      prismic.CustomTypeModelFetchContentRelationshipLevel1
-    > as TSubRelationship["id"]]: ContentRelationshipFieldWithData<
-      TSubRelationship["customtypes"],
-      TLang
-    >;
-  } & // Group
-  {
-    [TGroup in Extract<
-      TRelationship["fields"][number],
-      | prismic.CustomTypeModelFetchGroupLevel1
-      | prismic.CustomTypeModelFetchGroupLevel2
-    > as TGroup["id"]]: TData[TGroup["id"]] extends prismic.GroupField<
-      infer TGroupData
-    >
-      ? prismic.GroupField<
-          PickContentRelationshipFieldData<TGroup, TGroupData, TLang>
-        >
-      : never;
-  } & // Other fields
-  {
-    [TFieldKey in Extract<
-      TRelationship["fields"][number],
-      string
-    >]: TFieldKey extends keyof TData ? TData[TFieldKey] : never;
-  };
+> = { // Content relationship fields
+  [TSubRelationship in Extract<
+    TRelationship["fields"][number],
+    prismic.CustomTypeModelFetchContentRelationshipLevel1
+  > as TSubRelationship["id"]]: ContentRelationshipFieldWithData<
+    TSubRelationship["customtypes"],
+    TLang
+  >;
+} & {
+  // Group
+  [TGroup in Extract<
+    TRelationship["fields"][number],
+    | prismic.CustomTypeModelFetchGroupLevel1
+    | prismic.CustomTypeModelFetchGroupLevel2
+  > as TGroup["id"]]: TData[TGroup["id"]] extends prismic.GroupField<
+    infer TGroupData
+  >
+    ? prismic.GroupField<
+        PickContentRelationshipFieldData<TGroup, TGroupData, TLang>
+      >
+    : never;
+} & {
+  // Other fields
+  [TFieldKey in Extract<
+    TRelationship["fields"][number],
+    string
+  >]: TFieldKey extends keyof TData ? TData[TFieldKey] : never;
+};
 
 type ContentRelationshipFieldWithData<
   TCustomType extends
@@ -201,7 +199,7 @@ interface HomeDocumentData {
    * - **Tab**: Main
    * - **Documentation**: https://prismic.io/docs/slices
    */
-  slices: prismic.SliceZone<HomeDocumentDataSlicesSlice>; /**
+  slices: prismic.SliceZone<HomeDocumentDataSlicesSlice> /**
    * Meta Title field in *home*
    *
    * - **Field Type**: Text
@@ -209,7 +207,7 @@ interface HomeDocumentData {
    * - **API ID Path**: home.meta_title
    * - **Tab**: SEO & Metadata
    * - **Documentation**: https://prismic.io/docs/fields/text
-   */
+   */;
   meta_title: prismic.KeyTextField;
 
   /**
@@ -343,7 +341,7 @@ interface PageDocumentData {
    * - **Tab**: Main
    * - **Documentation**: https://prismic.io/docs/slices
    */
-  slices: prismic.SliceZone<PageDocumentDataSlicesSlice>; /**
+  slices: prismic.SliceZone<PageDocumentDataSlicesSlice> /**
    * Meta Title field in *page*
    *
    * - **Field Type**: Text
@@ -351,7 +349,7 @@ interface PageDocumentData {
    * - **API ID Path**: page.meta_title
    * - **Tab**: SEO & Metadata
    * - **Documentation**: https://prismic.io/docs/fields/text
-   */
+   */;
   meta_title: prismic.KeyTextField;
 
   /**
@@ -396,101 +394,6 @@ export type AllDocumentTypes =
   | PageDocument;
 
 /**
- * Primary content in *ContactForm → Default → Primary*
- */
-export interface ContactFormSliceDefaultPrimary {
-  /**
-   * First Name Label field in *ContactForm → Default → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: contact_form.default.primary.first_name_label
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  first_name_label: prismic.KeyTextField;
-
-  /**
-   * Last Name Label field in *ContactForm → Default → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: contact_form.default.primary.last_name_label
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  last_name_label: prismic.KeyTextField;
-
-  /**
-   * Email Label field in *ContactForm → Default → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: contact_form.default.primary.email_label
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  email_label: prismic.KeyTextField;
-
-  /**
-   * Company Label field in *ContactForm → Default → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: contact_form.default.primary.company_label
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  company_label: prismic.KeyTextField;
-
-  /**
-   * Phone Label field in *ContactForm → Default → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: contact_form.default.primary.phone_label
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  phone_label: prismic.KeyTextField;
-
-  /**
-   * People Count Label field in *ContactForm → Default → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: contact_form.default.primary.people_count_label
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  people_count_label: prismic.KeyTextField;
-
-  /**
-   * Additional Details Label field in *ContactForm → Default → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: contact_form.default.primary.details_label
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  details_label: prismic.KeyTextField;
-
-  /**
-   * Max Characters Helper Text field in *ContactForm → Default → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: contact_form.default.primary.details_max_characters_text
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  details_max_characters_text: prismic.KeyTextField;
-
-  /**
-   * Button Text field in *ContactForm → Default → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: contact_form.default.primary.submit_button_text
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  submit_button_text: prismic.KeyTextField;
-}
-
-/**
  * Default variation for ContactForm Slice
  *
  * - **API ID**: `default`
@@ -499,7 +402,7 @@ export interface ContactFormSliceDefaultPrimary {
  */
 export type ContactFormSliceDefault = prismic.SharedSliceVariation<
   "default",
-  Simplify<ContactFormSliceDefaultPrimary>,
+  Record<string, never>,
   never
 >;
 
@@ -1725,7 +1628,6 @@ declare module "@prismicio/client" {
       PageDocumentDataSlicesSlice,
       AllDocumentTypes,
       ContactFormSlice,
-      ContactFormSliceDefaultPrimary,
       ContactFormSliceVariation,
       ContactFormSliceDefault,
       FeatureGridSlice,

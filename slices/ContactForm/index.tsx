@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { FC, useState, FormEvent } from 'react';
-import { Content } from '@prismicio/client';
-import { SliceComponentProps } from '@prismicio/react';
-import TallyForm from '@/components/TallyForm';
+import { FC, useState, FormEvent } from "react";
+import { Content } from "@prismicio/client";
+import { SliceComponentProps } from "@prismicio/react";
+import TallyForm from "@/components/TallyForm";
 
 /**
  * Props for `ContactForm`.

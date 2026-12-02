@@ -1,7 +1,7 @@
-import { FC } from 'react';
-import { Content } from '@prismicio/client';
-import { PrismicRichText, SliceComponentProps } from '@prismicio/react';
-import { PrismicNextLink } from '@prismicio/next';
+import { FC } from "react";
+import { Content } from "@prismicio/client";
+import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
+import { PrismicNextLink } from "@prismicio/next";
 
 /**
  * Props for `PricingCards`.
@@ -19,7 +19,7 @@ const PricingCards: FC<PricingCardsProps> = ({ slice }) => {
       className={
         slice.primary.background_color
           ? `bg-${slice.primary.background_color}`
-          : 'bg-jaune'
+          : "bg-jaune"
       }
     >
       <div className="container mx-auto py-12 xl:py-24 px-4">
@@ -40,7 +40,7 @@ const PricingCards: FC<PricingCardsProps> = ({ slice }) => {
                   {item.per_person_note}
                 </span>
               </div>
-              <p className='text-base sm:text-lg'>{item.description}</p>
+              <p className="text-base sm:text-lg">{item.description}</p>
               <PrismicNextLink
                 className="orange-btn w-full"
                 field={item.button}

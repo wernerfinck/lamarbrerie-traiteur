@@ -73,11 +73,7 @@
           "config": {
             "label": "Background Color",
             "placeholder": "",
-            "options": [
-              "vert",
-              "jaune",
-              "bleu"
-            ]
+            "options": ["vert", "jaune", "bleu"]
           }
         }
       },

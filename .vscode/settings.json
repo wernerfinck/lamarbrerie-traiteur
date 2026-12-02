@@ -1,0 +1,7 @@
+{
+  // "editor.formatOnSave": true,
+  // "[typescript]": { "editor.defaultFormatter": "biome.biome" },
+  // "[typescriptreact]": { "editor.defaultFormatter": "biome.biome" },
+  // "[javascript]": { "editor.defaultFormatter": "biome.biome" },
+  // "[javascriptreact]": { "editor.defaultFormatter": "biome.biome" }
+}

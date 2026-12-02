@@ -1,8 +1,8 @@
-import { FC } from 'react';
-import { Content } from '@prismicio/client';
-import { PrismicRichText, SliceComponentProps } from '@prismicio/react';
-import Link from 'next/link';
-import { PrismicNextImage, PrismicNextLink } from '@prismicio/next';
+import { FC } from "react";
+import { Content } from "@prismicio/client";
+import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
+import Link from "next/link";
+import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
 
 /**
  * Props for `FeatureGrid`.
@@ -20,7 +20,7 @@ const FeatureGrid: FC<FeatureGridProps> = ({ slice }) => {
       className={
         slice.primary.background_color
           ? `bg-${slice.primary.background_color}`
-          : 'bg-jaune'
+          : "bg-jaune"
       }
     >
       <div className="container mx-auto py-24 md:py-32 px-4">
@@ -31,10 +31,7 @@ const FeatureGrid: FC<FeatureGridProps> = ({ slice }) => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 pt-12">
           {slice.primary.features.map((item) => (
-            <PrismicNextLink
-              key={item.title}
-              field={item.link}
-            >
+            <PrismicNextLink key={item.title} field={item.link}>
               <div className="w-64 sm:w-72 md:w-60 lg:w-64 relative mt-4 h-96 group mx-auto bg-white  overflow-hidden rounded-md text-black ">
                 <figure className="w-full h-full rounded-md relative overflow-hidden">
                   <PrismicNextImage

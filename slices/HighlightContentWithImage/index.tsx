@@ -1,7 +1,7 @@
-import { FC } from 'react';
-import { Content } from '@prismicio/client';
-import { PrismicRichText, SliceComponentProps } from '@prismicio/react';
-import { PrismicNextImage } from '@prismicio/next';
+import { FC } from "react";
+import { Content } from "@prismicio/client";
+import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
+import { PrismicNextImage } from "@prismicio/next";
 
 /**
  * Props for `HighlightContentWithImage`.
@@ -22,7 +22,7 @@ const HighlightContentWithImage: FC<HighlightContentWithImageProps> = ({
       className={
         slice.primary.background_color
           ? `bg-${slice.primary.background_color}`
-          : 'bg-bleu'
+          : "bg-bleu"
       }
     >
       <div className="overflow-hidden">
@@ -31,9 +31,9 @@ const HighlightContentWithImage: FC<HighlightContentWithImageProps> = ({
             {/* Colonne texte */}
             <div
               className={`lg:pr-8 lg:pt-4 items-center self-center ${
-                slice.variation === 'contentRightImageLeft'
-                  ? 'lg:order-2 mx-auto'
-                  : 'lg:order-1'
+                slice.variation === "contentRightImageLeft"
+                  ? "lg:order-2 mx-auto"
+                  : "lg:order-1"
               }`}
             >
               <div className="lg:max-w-lg">
@@ -64,9 +64,9 @@ const HighlightContentWithImage: FC<HighlightContentWithImageProps> = ({
             {/* Colonne image */}
             <div
               className={`${
-                slice.variation === 'contentRightImageLeft'
-                  ? 'lg:order-1'
-                  : 'lg:order-2'
+                slice.variation === "contentRightImageLeft"
+                  ? "lg:order-1"
+                  : "lg:order-2"
               }`}
             >
               <div className="px-4 lg:px-0">

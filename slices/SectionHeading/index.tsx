@@ -1,6 +1,6 @@
-import { FC } from 'react';
-import { Content } from '@prismicio/client';
-import { PrismicRichText, SliceComponentProps } from '@prismicio/react';
+import { FC } from "react";
+import { Content } from "@prismicio/client";
+import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 
 /**
  * Props for `SectionHeading`.
@@ -19,7 +19,7 @@ const SectionHeading: FC<SectionHeadingProps> = ({ slice }) => {
       className={
         slice.primary.background_color
           ? `bg-${slice.primary.background_color}`
-          : 'bg-jaune'
+          : "bg-jaune"
       }
     >
       <div className="container mx-auto py-24 md:py-32 px-4 text-center">

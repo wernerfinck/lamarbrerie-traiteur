@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 interface TallyFormProps {
   src: string;
@@ -11,14 +11,14 @@ interface TallyFormProps {
 export default function TallyForm({
   src,
   height = 800,
-  title = 'Formulaire',
+  title = "Formulaire",
 }: TallyFormProps) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     if (!(window as any).Tally) {
-      const script = document.createElement('script');
-      script.src = 'https://tally.so/widgets/embed.js';
+      const script = document.createElement("script");
+      script.src = "https://tally.so/widgets/embed.js";
       script.async = true;
       document.body.appendChild(script);
 
@@ -54,7 +54,7 @@ export default function TallyForm({
         title={title}
         onLoad={() => setIsLoading(false)}
         className={`transition-opacity duration-300 ${
-          isLoading ? 'opacity-0' : 'opacity-100'
+          isLoading ? "opacity-0" : "opacity-100"
         }`}
       />
     </div>

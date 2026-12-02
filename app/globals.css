@@ -1,5 +1,5 @@
-@import 'tailwindcss';
-@import 'tw-animate-css';
+@import "tailwindcss";
+@import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -48,11 +48,7 @@
   }
 
   .fade-right {
-    background: linear-gradient(
-      to left,
-      var(--fade-color) 0%,
-      transparent 100%
-    );
+    background: linear-gradient(to left, var(--fade-color) 0%, transparent 100%);
   }
 
   /* Pause sur hover ou focus */

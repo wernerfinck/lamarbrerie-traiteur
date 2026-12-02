@@ -1,7 +1,7 @@
-import { FC } from 'react';
-import { Content } from '@prismicio/client';
-import { PrismicRichText, SliceComponentProps } from '@prismicio/react';
-import { PrismicNextImage } from '@prismicio/next';
+import { FC } from "react";
+import { Content } from "@prismicio/client";
+import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
+import { PrismicNextImage } from "@prismicio/next";
 
 /**
  * Props for `MenuItemsWithGroupedExtras`.
@@ -15,8 +15,6 @@ export type MenuItemsWithGroupedExtrasProps =
 const MenuItemsWithGroupedExtras: FC<MenuItemsWithGroupedExtrasProps> = ({
   slice,
 }) => {
-
-  console.log('slice', slice.primary.title);
   return (
     <section
       data-slice-type={slice.slice_type}
@@ -24,10 +22,12 @@ const MenuItemsWithGroupedExtras: FC<MenuItemsWithGroupedExtrasProps> = ({
       className={
         slice.primary.background_color
           ? `bg-${slice.primary.background_color}`
-          : 'bg-jaune'
+          : "bg-jaune"
       }
     >
-      <div className={`mx-auto overflow-hidden container px-4 ${slice.primary.title.length !== 0 ? 'pt-24 md:pt-32' : ''}`}>
+      <div
+        className={`mx-auto overflow-hidden container px-4 ${slice.primary.title.length !== 0 ? "pt-24 md:pt-32" : ""}`}
+      >
         <div className="heading !text-left">
           <PrismicRichText field={slice.primary.title} />
         </div>
@@ -54,11 +54,11 @@ const MenuItemsWithGroupedExtras: FC<MenuItemsWithGroupedExtrasProps> = ({
             </div>
           ))}
         </div>
-        <div className='my-12 space-y-6'>
-          <div className='font-semibold text-2xl tracking-tight uppercase'>
+        <div className="my-12 space-y-6">
+          <div className="font-semibold text-2xl tracking-tight uppercase">
             <PrismicRichText field={slice.primary.extra_title} />
           </div>
-          <div className='sm:text-lg uppercase tracking-tight'>
+          <div className="sm:text-lg uppercase tracking-tight">
             <PrismicRichText field={slice.primary.extras} />
           </div>
         </div>
